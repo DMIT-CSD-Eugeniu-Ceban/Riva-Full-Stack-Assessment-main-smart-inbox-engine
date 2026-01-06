@@ -4,19 +4,20 @@
 Please answer the following questions about your use of AI tools during this assessment:
 
 1. **Did you use any AI tools (ChatGPT, GitHub Copilot, Cursor, etc.) during this assessment?**
-N/A
+Yes
 
 2. **If yes, which AI tools did you use?**
-N/A
+ChatGPT
 
 3. **How did you use AI tools? **
-N/A
+AI was used as a support tool for clarification.  
+   All code was reviewed, adapted, and validated by me.
 
 4. **What percentage of your code was AI-generated vs. written by you?**
-N/A
+Approximately 15–20% AI-assisted, 85–90% authored and integrated by me.
 
 5. **Did you use AI to help with the test implementation?**
-N/A
+for guidance
 
 6. **Any additional comments about your AI usage?**
 N/A
