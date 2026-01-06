@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Inbox - Priority Sorter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 10px 16px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .status {
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .email {
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .high {
+            background-color: #ffe5e5;
+            /* red */
+        }
+
+        .low {
+            background-color: #e6ffed;
+            /* green */
+        }
+
+        .score {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📧 Smart Inbox</h1>
+        <p class="subtitle">Priority Email Sorter</p>
+
+        <!-- TODO: Add a button to load and sort emails -->
+
+        <!-- TODO: Add a container to display status messages (loading, success, error) -->
+
+        <!-- TODO: Add a container to display the sorted emails -->
+
+        <button onclick="loadAndSortEmails()">Load & Sort Emails</button>
+
+        <div id="status" class="status"></div>
+
+        <div id="emailList"></div>
+
+    </div>
+
+    <script>
+        // TODO: Define the API URL (e.g., 'http://localhost:5000/api/inbox/sort')
+        const API_URL = "http://localhost:5000/api/inbox/sort";
+
+        // Mock email data for testing
+        const mockEmails = [
+            // {
+            //     "sender": "boss@company.com",
+            //     "subject": "URGENT: Production DB Down",
+            //     "body": "Please fix this immediately.",
+            //     "receivedAt": "2023-10-27T10:00:00Z",
+            //     "isVIP": true
+            // },
+            // {
+            //     "sender": "marketing@store.com",
+            //     "subject": "Weekly Newsletter",
+            //     "body": "Click here to unsubscribe.",
+            //     "receivedAt": "2023-10-27T09:00:00Z",
+            //     "isVIP": false
+            // },
+            // {
+            //     "sender": "client@example.com",
+            //     "subject": "Question about invoice",
+            //     "body": "Can we meet later?",
+            //     "receivedAt": "2023-10-26T10:00:00Z",
+            //     "isVIP": false
+            // }
+
+            {
+                sender: "boss@company.com",
+                subject: "URGENT: Production DB Down",
+                body: "Please fix this immediately.",
+                receivedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
+                isVIP: true
+            },
+            {
+                sender: "marketing@store.com",
+                subject: "Weekly Newsletter",
+                body: "Click here to unsubscribe.",
+                receivedAt: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(), // 6 hours ago
+                isVIP: false
+            },
+            {
+                sender: "client@example.com",
+                subject: "Question about invoice",
+                body: "Can we meet later?",
+                receivedAt: new Date(Date.now() - 20 * 60 * 60 * 1000).toISOString(), // 20 hours ago
+                isVIP: false
+            }
+        ];
+
+        // TODO: Implement the function to load and sort emails
+        // This function should:
+        // 1. Send a POST request to the API_URL with the mockEmails data
+        // 2. Handle the response (sorted emails with PriorityScore)
+        // 3. Display the emails in the UI
+        // 4. Show appropriate status messages (loading, success, error)
+        // 5. Apply visual styling based on priority score (red for > 70, green for < 30)
+
+        async function loadAndSortEmails() {
+            // TODO: Implement this function
+            const statusEl = document.getElementById("status");
+            const emailList = document.getElementById("emailList");
+
+            statusEl.textContent = "Loading...";
+            emailList.innerHTML = "";
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(mockEmails)
+                });
+
+                if (!response.ok) {
+                    throw new Error("API request failed");
+                }
+
+                const sortedEmails = await response.json();
+                statusEl.textContent = "Emails sorted successfully";
+
+                displayEmails(sortedEmails);
+            } catch (error) {
+                statusEl.textContent = "Error loading emails";
+                console.error(error);
+            }
+        }
+
+        // TODO: Implement a function to display emails in the UI
+        // Should show: Subject, Sender, and Priority Score
+        // Apply color coding based on score
+
+        function displayEmails(emails) {
+            // TODO: Implement this function
+            const emailList = document.getElementById("emailList");
+            emailList.innerHTML = "";
+
+            emails.forEach(email => {
+                const div = document.createElement("div");
+                div.classList.add("email");
+
+                if (email.priorityScore > 70) {
+                    div.classList.add("high");
+                } else if (email.priorityScore < 20) {
+                    div.classList.add("low");
+                }
+
+                div.innerHTML = `
+                <div><strong>Subject:</strong> ${email.subject}</div>
+                <div><strong>Sender:</strong> ${email.sender}</div>
+                <div class="score">Priority Score: ${email.priorityScore}</div>
+                `;
+
+                emailList.appendChild(div);
+            });
+        }
+
+        // TODO: Add any helper functions you need (e.g., HTML escaping, date formatting)
+    </script>
+</body>
+
+</html>
